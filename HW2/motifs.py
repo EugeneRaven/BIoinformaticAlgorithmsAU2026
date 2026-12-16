@@ -2,9 +2,8 @@ import random
 def random_motifs(dna, k, rng = random.random()):
 	windows = []
 	for entry in dna:
-		r = int(rng*10)
-		add = entry[r:(r+k)]
-		windows.append(add)
+		r = int(rng*len(dna))
+		windows.append(entry[r:(r+k)])
 	return windows
 def pos(s):
 	if s == "A":
@@ -31,8 +30,5 @@ def profile_randomly_generated_kmer(text, k, profile, rng = random.random()):
 text = "CGCCCCTCTCGGGGGTGTTCAGTAAACGGCCA"
 profile = [0.2, 0.2, 0.3, 0.2, 0.3], [0.4, 0.3, 0.1, 0.5, 0.1], [0.3, 0.3, 0.5, 0.2, 0.4], [0.1, 0.2, 0.1, 0.1, 0.2]
 #ACGT
-print(profile_randomly_generated_kmer(text, 5, profile))
 dna = ["CGCCCCTCTCGGGGGTGTTCAGTAAACGGCCA", "GGGCGAGGTATGTGTAAGTGCCAAGGTGCCAG", "TAGTACCGAGACCGAAAGAAGTATACAGGCGT", "TAGATCAAGTTTCAGGTGCACGTCGGTGAACC", "AATCCACCAGCTCCACGTGCAATGTTGGCCTA"]
-#def gibbs_sampler(dna, k, n_inerations, rng = random.random()):
-#	return
 
