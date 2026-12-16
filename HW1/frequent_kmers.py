@@ -11,27 +11,47 @@ def reverse_complement(input_str):
 	complement = ""
 	for i in main_string:
 		if i == "G":
-			complement += "T"
-		elif i == "T":
-			complement += "G"
-		elif i == "A":
 			complement += "C"
-		elif i == "C":
+		elif i == "T":
 			complement += "A"
+		elif i == "A":
+			complement += "T"
+		elif i == "C":
+			complement += "G"
+	complement = complement[::-1]
 	return complement
+def neighbors(pattern, d):
+	def replace_letter(word, pos):
+		new_strings = []
+		for x in ['A', 'C', 'T', 'G']:
+			new_strings.append(word[:pos]+x+word[(pos+1):])
+		return new_strings
+	l = len(pattern)
+	if d > l-1:
+		exit()
+	res = [pattern]
+	count = d
+	while d > 0:
+		for word in res:
+			temp = []
+			for i in range(l):
+				temp += replace_letter(word, i)
+		res += temp
+		d -= 1
+	res = list(dict.fromkeys(res))
+	return res
 
 def frequent_words_with_mismatches_and_reverse_complements(text, k, d):
 	counters = {}
 	for i in range(len(text)-k+1):
-		word = text[i:(i+k)]
-		counters[word] = 0
-	words = counters.keys()
+		counters[(text[i:(i+k)])] = 0
+	words = list(counters.keys())
 	for i in words:
 		for j in words:
 			if hamming_distance(i, j) <= d:
 				counters[i] += 1
 				counters[j] += 1
-			elif hamming_distance(i, reverse_complement(j)) <= d:
+			if hamming_distance(i, reverse_complement(j)) <= d:
 				counters[i] += 1
 				counters[j] += 1
 	res = []
@@ -41,5 +61,6 @@ def frequent_words_with_mismatches_and_reverse_complements(text, k, d):
 			res.append(i)
 	return(res)
 
-print(frequent_words_with_mismatches_and_reverse_complements(text, k, d))
+print(frequent_words_with_mismatches_and_reverse_complements("ACGTTGCATGTCGCATGATGCATGAGAGCT", 4, 1))
+
 		
