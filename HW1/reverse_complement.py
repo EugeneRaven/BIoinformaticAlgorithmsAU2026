@@ -3,12 +3,14 @@ def reverse_complement(input_str):
 	complement = ""
 	for i in main_string:
 		if i == "G":
-			complement += "T"
-		elif i == "T":
-			complement += "G"
-		elif i == "A":
 			complement += "C"
-		elif i == "C":
+		elif i == "T":
 			complement += "A"
+		elif i == "A":
+			complement += "T"
+		elif i == "C":
+			complement += "G"
+	complement = complement[::-1]
 	return complement
-print(reverse_complement("ATGATG"))
+text = "AAAACCCGGT"
+print(reverse_complement(text))
