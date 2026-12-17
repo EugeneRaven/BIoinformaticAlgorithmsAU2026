@@ -27,7 +27,12 @@ def profile_randomly_generated_kmer(text, k, profile, rng = random.random()):
 		weights[word] = weight
 	window = random.choices(list(weights.keys()), list(weights.values()), k=1)
 	return str(window[0])
-text = "CGCCCCTCTCGGGGGTGTTCAGTAAACGGCCA"
+
+def pr(pattern, profile): # Насколько понимаю, речь о вероятности паттерна при данном профиле
+	p = 1
+	for i in range(len(pattern)):
+		p = p*profile[pos(pattern[i])][i]
+	return p
 def gibbs_sampler(dna, k, N):
 	motifs = []
 	l = len(dna[0])
@@ -38,7 +43,6 @@ def gibbs_sampler(dna, k, N):
 	best_motifs = motifs
 	for j in range(N):
 		i = random.randint(0, t-1)
-		print(i)
 		profile = [[0.0 for p in range(k)] for q in range(4)]
 		for position in range(k):
 			counters = [0 for q in range(4)]
@@ -49,13 +53,19 @@ def gibbs_sampler(dna, k, N):
 			for q in range(4):
 				profile[q][position] = round(counters[q]/su, 2)
 		motifs[i] = str(profile_randomly_generated_kmer(dna[i], k, profile))
-		# Here you compare the scores, but I don't quite understand which score it's talking about.
+		score_existing = 0
+		score_candidate = 0
 		for y in motifs:
-			print(y)
-	return profile
+			score_existing += pr(y, profile)
+		for y in best_motifs:
+			score_candidate += pr(y, profile)
+		if score_candidate > score_existing:
+			best_motifs = motifs
+	return best_motifs
 
+#text = "CGCCCCTCTCGGGGGTGTTCAGTAAACGGCCA"
 #profile = [0.2, 0.2, 0.3, 0.2, 0.3], [0.4, 0.3, 0.1, 0.5, 0.1], [0.3, 0.3, 0.5, 0.2, 0.4], [0.1, 0.2, 0.1, 0.1, 0.2]
 #ACGT
 dna = ["CGCCCCTCTCGGGGGTGTTCAGTAAACGGCCA", "GGGCGAGGTATGTGTAAGTGCCAAGGTGCCAG", "TAGTACCGAGACCGAAAGAAGTATACAGGCGT", "TAGATCAAGTTTCAGGTGCACGTCGGTGAACC", "AATCCACCAGCTCCACGTGCAATGTTGGCCTA"]
-test = gibbs_sampler(dna, 5, 6)
+a = gibbs_sampler(dna, 5, 20)
 
