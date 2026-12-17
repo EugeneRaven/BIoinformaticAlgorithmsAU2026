@@ -26,7 +26,7 @@ def profile_randomly_generated_kmer(text, k, profile, rng = random.random()):
 		weight = round(weight, 1)
 		weights[word] = weight
 	window = random.choices(list(weights.keys()), list(weights.values()), k=1)
-	return window
+	return str(window[0])
 text = "CGCCCCTCTCGGGGGTGTTCAGTAAACGGCCA"
 profile = [0.2, 0.2, 0.3, 0.2, 0.3], [0.4, 0.3, 0.1, 0.5, 0.1], [0.3, 0.3, 0.5, 0.2, 0.4], [0.1, 0.2, 0.1, 0.1, 0.2]
 #ACGT
