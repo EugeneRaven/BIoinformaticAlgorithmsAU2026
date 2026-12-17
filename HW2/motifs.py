@@ -56,16 +56,30 @@ def gibbs_sampler(dna, k, N):
 		score_existing = 0
 		score_candidate = 0
 		for y in motifs:
-			score_existing += pr(y, profile)
-		for y in best_motifs:
 			score_candidate += pr(y, profile)
+		for y in best_motifs:
+			score_existing += pr(y, profile)
 		if score_candidate > score_existing:
 			best_motifs = motifs
-	return best_motifs
+	return best_motifs, score_existing
+def repeated_gibbs_sampler(dna, k, n_iterations, n_restarts, seed):
+	rng = random.Random(seed)
+	all_scores = []
+	best_score = 0
+	chosen_motifs = []
+	for y in range(n_restarts):
+		best_motifs, score = gibbs_sampler(dna, k, n_iterations)
+		if score > best_score:
+			best_score = score
+			chosen_motifs = best_motifs
+		all_scores.append(score)
+	return chosen_motifs, all_scores
 
 #text = "CGCCCCTCTCGGGGGTGTTCAGTAAACGGCCA"
 #profile = [0.2, 0.2, 0.3, 0.2, 0.3], [0.4, 0.3, 0.1, 0.5, 0.1], [0.3, 0.3, 0.5, 0.2, 0.4], [0.1, 0.2, 0.1, 0.1, 0.2]
 #ACGT
 dna = ["CGCCCCTCTCGGGGGTGTTCAGTAAACGGCCA", "GGGCGAGGTATGTGTAAGTGCCAAGGTGCCAG", "TAGTACCGAGACCGAAAGAAGTATACAGGCGT", "TAGATCAAGTTTCAGGTGCACGTCGGTGAACC", "AATCCACCAGCTCCACGTGCAATGTTGGCCTA"]
-a = gibbs_sampler(dna, 5, 20)
+a, b = repeated_gibbs_sampler(dna, 5, 200, 30, 42)
+print(a)
+print(b)
 
