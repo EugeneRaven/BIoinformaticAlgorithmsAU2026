@@ -54,6 +54,17 @@ def frequent_words_with_mismatches_and_reverse_complements(text, k, d):
 			if hamming_distance(i, reverse_complement(j)) <= d:
 				counters[i] += 1
 				counters[j] += 1
+		ne = neighbors(i, d)
+		for j in ne:
+			if j not in counters.keys():
+				counters[j] = 1
+			else:
+				counters[j] += 1
+			j1 = reverse_complement(j)
+			if j1 not in counters.keys():
+				counters[j1] = 1
+			else:
+				counters[j1] += 1
 	res = []
 	m = max(counters.values())
 	for i in counters.keys():
@@ -61,6 +72,6 @@ def frequent_words_with_mismatches_and_reverse_complements(text, k, d):
 			res.append(i)
 	return(res)
 
-print(frequent_words_with_mismatches_and_reverse_complements("ACGTTGCATGTCGCATGATGCATGAGAGCT", 4, 1))
+print(*frequent_words_with_mismatches_and_reverse_complements("ACGTTGCATGTCGCATGATGCATGAGAGCT", 4, 1))
 
 		
