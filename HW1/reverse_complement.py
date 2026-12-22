@@ -1,15 +1,9 @@
 def reverse_complement(input_str):
 	main_string = list(input_str)
 	complement = ""
+	dict = {"A": "T", "T": "A", "G": "C", "C": "G"}
 	for i in main_string:
-		if i == "G":
-			complement += "C"
-		elif i == "T":
-			complement += "A"
-		elif i == "A":
-			complement += "T"
-		elif i == "C":
-			complement += "G"
+		complement += dict[i]
 	complement = complement[::-1]
 	return complement
 text = "AAAACCCGGT"
