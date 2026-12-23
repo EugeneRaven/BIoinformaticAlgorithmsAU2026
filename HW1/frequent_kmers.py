@@ -34,7 +34,11 @@ def neighbors(pattern, d):
 		d -= 1
 	res = list(dict.fromkeys(res))
 	return res
-
+def add_count(j, counters):
+	if j not in counters.keys():
+		counters[j] = 1
+	else:
+		counters[j] += 1
 def frequent_words_with_mismatches_and_reverse_complements(text, k, d):
 	counters = {}
 	for i in range(len(text)-k+1):
@@ -50,15 +54,13 @@ def frequent_words_with_mismatches_and_reverse_complements(text, k, d):
 				counters[j] += 1
 		ne = neighbors(i, d)
 		for j in ne:
-			if j not in counters.keys():
-				counters[j] = 1
-			else:
-				counters[j] += 1
+			if j in words:
+				counters[i] += 1
+				add_count(j, counters)
 			j1 = reverse_complement(j)
-			if j1 not in counters.keys():
-				counters[j1] = 1
-			else:
-				counters[j1] += 1
+			if j1 in words:
+				counters[i] += 1
+				add_count(j1, counters)
 	res = []
 	m = max(counters.values())
 	for i in counters.keys():
@@ -66,7 +68,7 @@ def frequent_words_with_mismatches_and_reverse_complements(text, k, d):
 			res.append(i)
 	return(res)
 
-print(reverse_complement("AAAACCCGGT"))
-#print(*frequent_words_with_mismatches_and_reverse_complements("ACGTTGCATGTCGCATGATGCATGAGAGCT", 4, 1))
+#print(reverse_complement("AAAACCCGGT"))
+print(*frequent_words_with_mismatches_and_reverse_complements("ACGTTGCATGTCGCATGATGCATGAGAGCT", 4, 1))
 
 		
