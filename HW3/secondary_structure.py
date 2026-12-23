@@ -33,13 +33,12 @@ def secondary_structure(sequence):
 			current_pair.append([i, j-1])
 		elif is_pair(sequence[i], sequence[j]) and m[i][j] == m[i+1][j-1]+1:
 			current_pair.append([i+1, j-1])
-			pairs.append([i+1, j-1])
+			pairs.append([i+1, j+1])
 		else:
 			for k in range(i+1, j):
 				if m[i][j] == m[i][k] + m[k+1][j]:
 					current_pair += [[k+1,j],[i,k]]
 					break
-	
 	temp = []
 	for i in pairs:
 		for j in i:
